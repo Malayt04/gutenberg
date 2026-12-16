@@ -1,6 +1,7 @@
 import { createBlobURL } from '@wordpress/blob';
 import { createBlock } from '@wordpress/blocks';
 import type { BlockConfiguration } from '@wordpress/blocks';
+import { parseShortcodeBoolean } from '../utils/parse-shortcode-boolean';
 import type { AudioAttributes } from './types';
 
 const transforms: BlockConfiguration< AudioAttributes >[ 'transforms' ] = {
@@ -38,15 +39,15 @@ const transforms: BlockConfiguration< AudioAttributes >[ 'transforms' ] = {
 					},
 				},
 				loop: {
-					type: 'string',
+					type: 'boolean',
 					shortcode: ( { named: { loop } } ) => {
-						return loop;
+						return parseShortcodeBoolean( loop );
 					},
 				},
 				autoplay: {
-					type: 'string',
+					type: 'boolean',
 					shortcode: ( { named: { autoplay } } ) => {
-						return autoplay;
+						return parseShortcodeBoolean( autoplay );
 					},
 				},
 				preload: {

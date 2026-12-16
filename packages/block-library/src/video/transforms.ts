@@ -1,6 +1,7 @@
 import { createBlobURL, isBlobURL } from '@wordpress/blob';
 import { createBlock } from '@wordpress/blocks';
 import type { BlockConfiguration } from '@wordpress/blocks';
+import { parseShortcodeBoolean } from '../utils/parse-shortcode-boolean';
 import type { VideoAttributes } from './types';
 
 const transforms: BlockConfiguration< VideoAttributes >[ 'transforms' ] = {
@@ -43,15 +44,15 @@ const transforms: BlockConfiguration< VideoAttributes >[ 'transforms' ] = {
 					},
 				},
 				loop: {
-					type: 'string',
+					type: 'boolean',
 					shortcode: ( { named: { loop } } ) => {
-						return loop;
+						return parseShortcodeBoolean( loop );
 					},
 				},
 				autoplay: {
-					type: 'string',
+					type: 'boolean',
 					shortcode: ( { named: { autoplay } } ) => {
-						return autoplay;
+						return parseShortcodeBoolean( autoplay );
 					},
 				},
 				preload: {
