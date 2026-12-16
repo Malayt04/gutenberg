@@ -37,3 +37,19 @@ describe.each( [ 'audio', 'video' ] )( '%s shortcode', ( tag ) => {
 		}
 	);
 } );
+
+it.each( [
+	[ 'muted="true"', true ],
+	[ 'muted="1"', true ],
+	[ 'muted="false"', false ],
+	[ 'muted="0"', false ],
+	[ '', false ],
+] )( 'preserves the mute setting for [video %s]', ( setting, muted ) => {
+	const shortcode = createBlock( 'core/shortcode', {
+		text: `[video src="https://example.org/video.mp4" ${ setting }]`,
+	} );
+	const blocks = switchToBlockType( shortcode, 'core/video' )!;
+	const [ block ] = parse( serialize( blocks ) );
+
+	expect( block.attributes.muted ).toBe( muted );
+} );

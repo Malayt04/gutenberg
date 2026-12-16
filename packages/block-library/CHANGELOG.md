@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Bug Fixes
+
+-   Audio and Video: Preserve autoplay and loop settings when converting shortcodes to blocks. Video also preserves the muted setting.
+
 ## 12.4.0 (2026-12-16)
 
 ### Enhancements
@@ -17,7 +21,6 @@
 
 ### Bug Fixes
 
--   Audio and Video: Keep autoplay and loop disabled when converting shortcodes that set them to `"false"` or `"0"`.
 -   Latest Posts: Keep lazy-loaded featured images at their size instead of stretching them to the full column width ([#88628](https://github.com/WordPress/gutenberg/pull/88628)).
 -   Cover, Video: Keep the poster image when transforming a Video block into a Cover block or a Cover block into a Video block ([#88562](https://github.com/WordPress/gutenberg/pull/88562)).
 -   Page List: Apply the Navigation block's submenu and overlay colors to the submenu container instead of to each submenu item, matching the Navigation Submenu block, so the dropdown panel itself takes the overlay background ([#87675](https://github.com/WordPress/gutenberg/pull/87675)).

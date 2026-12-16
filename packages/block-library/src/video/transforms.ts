@@ -55,6 +55,12 @@ const transforms: BlockConfiguration< VideoAttributes >[ 'transforms' ] = {
 						return parseShortcodeBoolean( autoplay );
 					},
 				},
+				muted: {
+					type: 'boolean',
+					shortcode: ( { named: { muted } } ) => {
+						return parseShortcodeBoolean( muted );
+					},
+				},
 				preload: {
 					type: 'string',
 					shortcode: ( { named: { preload } } ) => {
